@@ -88,6 +88,36 @@
   .sky h1 { font-size: clamp(42px, 8vw, 88px); line-height: 1.04; letter-spacing: 0.01em; }
   .sky p { margin: 14px 0 0; font-size: clamp(18px, 2.6vw, 24px); color: var(--soft); text-wrap: balance; }
 
+  /* Aphelia's painting beside the name (the owner, 12-30): its edges fade into the night */
+  .sky .hero { display: grid; grid-template-columns: 1fr minmax(270px, 37%); gap: 0 24px; align-items: center; text-align: left; padding-block: 0; }
+  .hero h1 { font-size: clamp(40px, 6.1vw, 71px); white-space: nowrap; }
+  .face { align-self: end; justify-self: end; width: 100%; max-width: 440px; margin-top: 56px; }
+  .face img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 2.86; object-fit: cover; object-position: 50% 0;
+    -webkit-mask: linear-gradient(90deg, transparent 0, #000 17%, #000 83%, transparent 100%), linear-gradient(180deg, transparent 0, #000 9%, #000 80%, transparent 100%); -webkit-mask-composite: source-in;
+    mask: linear-gradient(90deg, transparent 0, #000 17%, #000 83%, transparent 100%), linear-gradient(180deg, transparent 0, #000 9%, #000 80%, transparent 100%); mask-composite: intersect; }
+  @media (max-width: 720px) {
+    .sky .hero { grid-template-columns: 1fr; text-align: center; padding-top: 104px; }
+    .hero h1 { font-size: min(11vw, 48px); }
+    .face { justify-self: center; max-width: 330px; margin-top: 10px; }
+  }
+
+  /* what is being made: a new line with every build (st_now_d, st_now_p in lang/) */
+  .now { margin-top: 20px; }
+  .now div { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 4px 32px; align-items: start; background: var(--deep); border: 1px solid var(--line); border-radius: 22px; padding: 24px 30px 26px; }
+  .now h2 { font-size: clamp(21px, 2.5vw, 26px); line-height: 1.2; }
+  .now span { grid-column: 1; color: var(--gold); font-weight: 700; font-size: 16px; }
+  .now p { grid-column: 2; grid-row: 1 / span 2; margin: 0; color: var(--soft); max-width: 66ch; }
+  @media (max-width: 720px) { .now div { grid-template-columns: 1fr; padding: 20px; } .now p { grid-column: 1; grid-row: auto; margin-top: 6px; } }
+
+  /* some people of the game */
+  .cast { padding-block: 64px 0; }
+  .cast h2 { font-size: clamp(26px, 3.6vw, 36px); }
+  .cast ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .cast li { display: flex; flex-direction: column; align-items: center; background: linear-gradient(180deg, #16213c, #101a30); border: 1px solid var(--line); border-radius: 18px; padding: 12px 6px 18px; }
+  .cast img { display: block; width: 96%; height: auto; }
+  .cast b { font: 600 21px/1.2 "Fredoka", "Nunito", system-ui, sans-serif; margin-top: 6px; }
+  @media (max-width: 720px) { .cast { padding-block: 44px 0; } .cast ul { grid-template-columns: 1fr 1fr; gap: 12px; } }
+
   /* the game */
   .game { margin-top: -26px; position: relative; }
   .card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
@@ -149,9 +179,16 @@
 
 <header class="sky">
   <canvas id="sky" aria-hidden="true"></canvas>
-  <div class="wrap">
+  <div class="wrap hero">
+    <div>
     <h1>Quiet Comet Studio</h1>
     <p>Ми робимо ігри, у яких почуваєшся як удома.</p>
+
+    </div>
+    <picture class="face">
+      <source type="image/webp" srcset="/img/aphelia-face.webp">
+      <img src="/img/aphelia-face.jpg" width="880" height="1286" alt="Портрет Афелії: довге темно-синє волосся з блакитними кінчиками, шпильки-зірки й темно-синя толстовка з капюшоном">
+    </picture>
   </div>
 </header>
 
@@ -169,6 +206,24 @@
         <a class="go" href="/qurecynthia/uk/">Подивитися гру</a>
       </div>
     </div>
+  </section>
+
+  <section class="wrap now">
+    <div>
+      <h2>Над чим ми зараз працюємо</h2>
+      <span>Грудень 2026</span>
+      <p>Ми заново малюємо всіх у Qurecynthia: від містян до гоблінів. Потім з'являться нові зачіски й новий спосіб створити свого героя.</p>
+    </div>
+  </section>
+
+  <section class="wrap cast">
+    <h2>З ким ти познайомишся</h2>
+    <ul>
+      <li><img src="/img/nexus.webp" width="540" height="578" loading="lazy" alt=""><b>Нексус</b></li>
+      <li><img src="/img/ellia.webp" width="540" height="578" loading="lazy" alt=""><b>Еллія</b></li>
+      <li><img src="/img/sako.webp" width="540" height="578" loading="lazy" alt=""><b>Сако</b></li>
+      <li><img src="/img/kiyomi.webp" width="540" height="578" loading="lazy" alt=""><b>Кійомі</b></li>
+    </ul>
   </section>
 
   <section class="wrap aph">
@@ -256,7 +311,7 @@
     var S = Math.max(0.56, Math.min(1.06, W / 1240)), n = Math.floor(t / (FLY + REST)), u = t - n * (FLY + REST), LONG = 640 * S, v = (W + LONG + 160 * S) / FLY;
     var h0 = mix(0.36, 0.5, rnd(n + 4.4)), h1 = mix(0.13, 0.19, rnd(n + 8.8)), h2 = mix(0.05, 0.2, rnd(n + 6.1)), ph = rnd(n + 2.2) * TAU;   // no two flights are quite the same
     function way(s) {   // where the star is s seconds after setting out
-      var q = s * v / W, X = -70 * S + s * v, base = H * ((1 - q) * (1 - q) * h0 + 2 * q * (1 - q) * h1 + q * q * h2);
+      var q = s * v / W, X = -70 * S + s * v, base = Math.min(H, W < 720 ? 215 : 340) * ((1 - q) * (1 - q) * h0 + 2 * q * (1 - q) * h1 + q * q * h2);
       return [X, base + Math.sin(s * 1.05 + ph) * 7 * S + Math.sin(s * 0.47 + ph * 2) * 6 * S];
     }
     function ribbon(o) {   // off = to which side it leaves the star, sink = how far its end hangs away, sway = how wide it swings
@@ -302,13 +357,35 @@
     x.globalAlpha = 1;
   }
 
+  /* tap the sky (the owner, 12-30): a star flares up under the finger and falls */
+  var taps = [];
+  function falls(t) {
+    for (var i = taps.length - 1; i >= 0; i--) {
+      var m = taps[i], w = t - m.t, S = Math.max(0.75, Math.min(1.1, W / 1100)); if (w > 2.2) { taps.splice(i, 1); continue; }
+      if (w < 0.7) { var q = w / 0.7; x.globalAlpha = Math.sin(Math.PI * Math.min(1, q * 0.9 + 0.1)); x.fillStyle = "#fff"; glint(m.x, m.y, mix(4, 19, Math.sin(q * Math.PI)) * S, 0); }
+      for (var j = 0; j < 9; j++) {   // little sparks, all ways
+        var life = mix(0.5, 1.15, rnd(m.id + j * 3.1)), a = w / life; if (a >= 1) continue;
+        var way9 = (j / 9 + rnd(m.id + j) * 0.09) * TAU, far = mix(16, 46, rnd(m.id + j * 1.7)) * S * (1 - Math.pow(1 - a, 2.4));
+        x.globalAlpha = 1 - a; x.fillStyle = j % 3 ? "#dcf1ff" : "#ffe3a0"; glint(m.x + Math.cos(way9) * far, m.y + Math.sin(way9) * far + 14 * a * a * S, mix(4.6, 1.4, a) * S, j);
+      }
+      var f = (w - 0.18) / 1.25;   // the star falls, slowly at first
+      if (f > 0 && f < 1) {
+        var run = 330 * S, at = Math.pow(f, 1.55), hx = m.x + m.d * run * at, hy = m.y + run * 0.52 * at, len = Math.min(run * at, 120 * S * Math.sin(Math.PI * Math.min(1, f * 0.75 + 0.12))), g = x.createLinearGradient(hx, hy, hx - m.d * len, hy - len * 0.52);
+        g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(0.3, m.id % 2 ? "rgba(255,223,140,.7)" : "rgba(143,208,255,.7)"); g.addColorStop(1, "rgba(111,192,255,0)");
+        x.globalAlpha = Math.min(1, (1 - f) * 3.2); x.strokeStyle = g; x.lineWidth = 2.6 * S; x.lineCap = "round"; x.beginPath(); x.moveTo(hx, hy); x.lineTo(hx - m.d * len, hy - len * 0.52); x.stroke();
+        x.fillStyle = "#fff"; glint(hx, hy, 8 * S, w * 2);
+      }
+    }
+    x.globalAlpha = 1;
+  }
+
   /* running it: only while it is in sight; one still picture for people who asked their device for less movement */
-  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)"), START = FLY * 0.26, t0 = performance.now(), px = 0, py = 0, tx = 0, ty = 0, seen = true, on = 0;
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)"), START = FLY * 0.26, t0 = performance.now(), px = 0, py = 0, tx = 0, ty = 0, seen = true, on = 0, now9 = START, count = 0;
   function size() {
     var b = el.parentNode.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(b.width), h = Math.round(b.height);
     if (w === W && h === H && el.width === Math.round(w * d)) return; W = w; H = h; el.width = Math.round(w * d); el.height = Math.round(h * d); x.setTransform(d, 0, 0, d, 0, 0); plant(); still();
   }
-  function paint(t) { x.clearRect(0, 0, W, H); sky(t, px, py); comet(t); }
+  function paint(t) { x.clearRect(0, 0, W, H); sky(t, px, py); comet(t); falls(t); now9 = t; }
   function still() { if (calm && calm.matches) paint(FLY * 0.42); }
   function tick(now) { on = 0; if (!seen || document.hidden || (calm && calm.matches)) return; px += (tx - px) * 0.04; py += (ty - py) * 0.04; paint(START + (now - t0) / 1000); wake(); }
   function wake() { if (!on) on = requestAnimationFrame(tick); }
@@ -317,6 +394,10 @@
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; wake(); }).observe(el);
   if (calm && calm.addEventListener) calm.addEventListener("change", function () { still(); wake(); });
   if (window.matchMedia && matchMedia("(hover: hover)").matches) el.parentNode.addEventListener("pointermove", function (e) { tx = 0.5 - e.clientX / W; ty = 0.5 - e.clientY / H; }, { passive: true });
+  el.parentNode.addEventListener("click", function (e) {
+    if ((calm && calm.matches) || (e.target.closest && e.target.closest("a, button"))) return;
+    var b = el.getBoundingClientRect(), X = e.clientX - b.left; taps.push({ x: X, y: e.clientY - b.top, t: now9, id: ++count, d: X > W * 0.62 ? -1 : X < W * 0.38 ? 1 : count % 2 ? 1 : -1 }); if (taps.length > 12) taps.shift();
+  });
   size(); wake();
 })();
 </script>
