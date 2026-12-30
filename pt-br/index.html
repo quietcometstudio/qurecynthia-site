@@ -83,19 +83,10 @@
 
   /* the sky: the game's own start-up card, a little wider */
   .sky { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--night) 0%, #0e1a3a 52%, #0c1530 74%, var(--night) 100%); }
-  .sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }   /* the stars and the comet: the script at the end of the page */
   .sky .wrap { position: relative; padding-block: clamp(112px, 15vw, 168px) clamp(72px, 11vw, 124px); text-align: center; }
   .sky h1 { font-size: clamp(42px, 8vw, 88px); line-height: 1.04; letter-spacing: 0.01em; }
   .sky p { margin: 14px 0 0; font-size: clamp(18px, 2.6vw, 24px); color: var(--soft); text-wrap: balance; }
-  .comet { animation: glide 34s linear -16.9s infinite; }   /* (already under way when the page opens) - the star with the blue and the golden tail from Aphelia's apron pocket: the owner, 12-30 13:08Z, "b" */
-  @keyframes glide { from { transform: translate(-380px, -22px); } to { transform: translate(2400px, -336px); } }
-  .tw { animation: tw 5s ease-in-out infinite alternate; }
-  .tw.b { animation-delay: -2.4s; }
-  @keyframes tw { from { opacity: 0.35; } to { opacity: 0.95; } }
-  @media (prefers-reduced-motion: reduce) {
-    .comet { animation: none; transform: translate(984px, -176px); }
-    .tw { animation: none; opacity: 0.7; }
-  }
 
   /* the game */
   .game { margin-top: -26px; position: relative; }
@@ -157,30 +148,7 @@
 <body>
 
 <header class="sky">
-  <svg viewBox="0 0 1600 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="ion" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-740" y2="0"><stop offset="0" stop-color="#d9f0ff" stop-opacity=".95"/><stop offset=".3" stop-color="#6fc0ff" stop-opacity=".55"/><stop offset="1" stop-color="#3a78d8" stop-opacity="0"/></linearGradient>
-      <linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-470" y2="0"><stop offset="0" stop-color="#d4f0ff"/><stop offset=".3" stop-color="#7cd0fb" stop-opacity=".95"/><stop offset=".7" stop-color="#4a9fe8" stop-opacity=".45"/><stop offset="1" stop-color="#3a78d8" stop-opacity="0"/></linearGradient>
-      <linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-390" y2="0"><stop offset="0" stop-color="#fff0bf"/><stop offset=".3" stop-color="#fbd05e" stop-opacity=".95"/><stop offset=".7" stop-color="#f0a63e" stop-opacity=".45"/><stop offset="1" stop-color="#e08a3a" stop-opacity="0"/></linearGradient>
-      <linearGradient id="star" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe9ff"/></linearGradient>
-      <radialGradient id="halo"><stop offset="0" stop-color="#bfe6ff" stop-opacity=".6"/><stop offset=".2" stop-color="#8fd0ff" stop-opacity=".34"/><stop offset=".45" stop-color="#6fc0ff" stop-opacity=".13"/><stop offset=".72" stop-color="#4a90e0" stop-opacity=".04"/><stop offset="1" stop-color="#4a90e0" stop-opacity="0"/></radialGradient>
-      <filter id="b1" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="1.2"/></filter><filter id="b8" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="8"/></filter>
-    </defs>
-    <g fill="#f4ecd8">
-      <g class="tw"><circle cx="112" cy="96" r="2"/><circle cx="306" cy="212" r="1.6"/><circle cx="470" cy="66" r="2.2"/><circle cx="705" cy="118" r="1.4"/><circle cx="948" cy="52" r="1.9"/><circle cx="1190" cy="176" r="1.5"/><circle cx="1432" cy="88" r="2.3"/><circle cx="1514" cy="330" r="1.6"/><circle cx="66" cy="366" r="1.7"/><circle cx="1302" cy="420" r="1.5"/></g>
-      <g class="tw b"><circle cx="206" cy="42" r="1.5"/><circle cx="388" cy="378" r="1.4"/><circle cx="592" cy="196" r="1.3"/><circle cx="824" cy="34" r="1.6"/><circle cx="1066" cy="104" r="2.1"/><circle cx="1330" cy="34" r="1.5"/><circle cx="1560" cy="190" r="1.8"/><circle cx="154" cy="262" r="1.9"/><circle cx="1224" cy="318" r="1.7"/><circle cx="258" cy="492" r="1.4"/><circle cx="1452" cy="506" r="1.6"/></g>
-    </g>
-    <g class="comet"><g transform="rotate(-9 0 330) translate(0 330)">
-     <path d="M6 -8 C-120 -34 -330 -44 -640 -6 C-400 -10 -180 6 4 14Z" fill="url(#ion)" filter="url(#b8)"/>
-     <path d="M-6 -15 C-90 -40 -230 -52 -470 -30 C-300 -26 -150 -8 -10 3Z" fill="url(#rb)"/>
-     <path d="M-10 0 C-90 0 -220 -8 -390 18 C-250 14 -130 30 -4 16Z" fill="url(#rg)"/>
-     <path d="M-20 -13 C-90 -31 -190 -39 -330 -34" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round" filter="url(#b1)"/>
-     <g class="tw" fill="#fff"><circle cx="-130" cy="34" r="2.3" opacity=".9"/><circle cx="-236" cy="-58" r="1.9" opacity=".75"/><circle cx="-316" cy="34" r="1.8" opacity=".65"/><circle cx="-430" cy="-48" r="1.5" opacity=".5"/><circle cx="-500" cy="10" r="1.4" opacity=".4"/></g>
-     <g class="tw b" fill="#ffe9b0"><path d="M-190 36 l2.4 6.2 6.2 2.4 -6.2 2.4 -2.4 6.2 -2.4 -6.2 -6.2 -2.4 6.2 -2.4Z" opacity=".9"/><path d="M-350 -66 l1.8 4.8 4.8 1.8 -4.8 1.8 -1.8 4.8 -1.8 -4.8 -4.8 -1.8 4.8 -1.8Z" opacity=".6"/></g>
-     <circle r="110" fill="url(#halo)"/>
-     <g transform="rotate(14) scale(1.06)"><path d="M0 -27 C2.6 -27 4 -24.6 5.2 -21.6 L9 -12.4 L19.6 -11.4 C24.6 -10.9 27.6 -8.9 24.2 -5.4 L15.4 2.6 L18 13.6 C19 18.6 17.8 21.8 12.6 19 L0 11.8 L-12.6 19 C-17.8 21.8 -19 18.6 -18 13.6 L-15.4 2.6 L-24.2 -5.4 C-27.6 -8.9 -24.6 -10.9 -19.6 -11.4 L-9 -12.4 L-5.2 -21.6 C-4 -24.6 -2.6 -27 0 -27Z" fill="url(#star)" stroke="#fff" stroke-width="1.6"/><path d="M0 -24 L0 -2 L-22 -9 M0 -2 L-14 17 M0 -2 L14 17 M0 -2 L22 -9" stroke="#bfe0fb" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".75"/></g>
-    </g></g>
-  </svg>
+  <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1>Quiet Comet Studio</h1>
     <p>Fazemos jogos que têm gosto de casa.</p>
@@ -241,5 +209,116 @@
   </div>
 </footer>
 
+<script>
+/* THE SKY (12-30, the owner: "stiff"): every star has a beat of its own and drifts by its distance; the comet flies a soft curve, its two tails follow the way it came and sway, sparks stay behind it. Each picture is worked out from the time alone, so nothing piles up. */
+(function () {
+  var el = document.getElementById("sky"), x = el.getContext && el.getContext("2d"); if (!x) return;
+  var TAU = Math.PI * 2, stars = [], W = 0, H = 0;
+  function rnd(n) { var s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }   // the same number gives the same star each time
+  function mix(a, b, k) { return a + (b - a) * k; }
+  function glint(cx, cy, r, turn) {
+    x.save(); x.translate(cx, cy); x.rotate(turn || 0); x.beginPath(); x.moveTo(0, -r);
+    for (var i = 0; i < 4; i++) { x.rotate(TAU / 8); x.lineTo(0, -r * 0.24); x.rotate(TAU / 8); x.lineTo(0, -r); }
+    x.fill(); x.restore();
+  }
+  function plant() {
+    stars = []; var n = Math.max(46, Math.min(210, Math.round(W * H / 3400)));
+    for (var i = 0; i < n; i++) {
+      var far = Math.pow(rnd(i + 0.3), 2.4);   // 0 = far away and small, 1 = near
+      stars.push({ x: rnd(i + 11.1), y: rnd(i + 23.7), z: far, r: mix(0.55, 2.1, far), c: rnd(i + 5.5) < 0.62 ? "#f4ecd8" : rnd(i + 9.1) < 0.6 ? "#bfe3ff" : "#ffdf9c",
+        a: mix(0.3, 0.8, rnd(i + 3.9)), f: mix(0.5, 2.3, rnd(i + 41.3)), g: mix(1.7, 4.6, rnd(i + 47.9)), p: rnd(i + 61.7) * TAU, w: mix(7, 21, rnd(i + 71.3)), o: rnd(i + 83.1) * 21 });
+    }
+  }
+  function sky(t, px, py) {
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i], span = W + 40, sx = ((s.x * span - t * mix(0.7, 4.2, s.z) + px * mix(2, 16, s.z)) % span + span) % span - 20, sy = s.y * H + py * mix(1, 9, s.z);
+      var tw = 0.62 + 0.26 * Math.sin(t * s.f + s.p) + 0.12 * Math.sin(t * s.g + s.p * 2.3), flash = 0;
+      if (s.z > 0.16) { var q = ((t + s.o) % s.w) / 1.1; if (q < 1) flash = Math.sin(q * Math.PI); }   // now and then a near one flares up
+      x.fillStyle = s.c; x.globalAlpha = Math.min(1, s.a * tw + flash * 0.5);
+      x.beginPath(); x.arc(sx, sy, s.r * (1 + flash * 0.25), 0, TAU); x.fill();
+      if (flash > 0.03) { x.globalAlpha = flash * 0.85; glint(sx, sy, s.r * mix(1, 5.2, flash), 0); }
+    }
+    var k = Math.floor(t / 10), at = (t - k * 10 - 1.5 - rnd(k + 7.7) * 6.5) / 0.85;   // a small shooting star, somewhere, every ten seconds or so
+    if (at > 0 && at < 1) {
+      var d = rnd(k + 1.9) < 0.5 ? -1 : 1, bx = mix(0.2, 0.8, rnd(k + 2.3)) * W, by = mix(0.04, 0.3, rnd(k + 3.1)) * H, go = 150 * at, len = 74 * Math.sin(at * Math.PI);
+      var hx = bx + d * go, hy = by + go * 0.42, g = x.createLinearGradient(hx, hy, hx - d * len, hy - len * 0.42);
+      g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(159,214,255,0)");
+      x.globalAlpha = Math.sin(at * Math.PI); x.strokeStyle = g; x.lineWidth = 1.7; x.lineCap = "round"; x.beginPath(); x.moveTo(hx, hy); x.lineTo(hx - d * len, hy - len * 0.42); x.stroke();
+    }
+    x.globalAlpha = 1;
+  }
+
+  /* the comet */
+  var FLY = 19, REST = 2.5, SHAPE = window.Path2D && new Path2D("M0 -27C2.6 -27 4 -24.6 5.2 -21.6L9 -12.4L19.6 -11.4C24.6 -10.9 27.6 -8.9 24.2 -5.4L15.4 2.6L18 13.6C19 18.6 17.8 21.8 12.6 19L0 11.8L-12.6 19C-17.8 21.8 -19 18.6 -18 13.6L-15.4 2.6L-24.2 -5.4C-27.6 -8.9 -24.6 -10.9 -19.6 -11.4L-9 -12.4L-5.2 -21.6C-4 -24.6 -2.6 -27 0 -27Z"),
+    FOLDS = window.Path2D && new Path2D("M0 -24L0 -2L-22 -9M0 -2L-14 17M0 -2L14 17M0 -2L22 -9");
+  function comet(t) {
+    if (!SHAPE) return;
+    var S = Math.max(0.56, Math.min(1.06, W / 1240)), n = Math.floor(t / (FLY + REST)), u = t - n * (FLY + REST), LONG = 640 * S, v = (W + LONG + 160 * S) / FLY;
+    var h0 = mix(0.36, 0.5, rnd(n + 4.4)), h1 = mix(0.13, 0.19, rnd(n + 8.8)), h2 = mix(0.05, 0.2, rnd(n + 6.1)), ph = rnd(n + 2.2) * TAU;   // no two flights are quite the same
+    function way(s) {   // where the star is s seconds after setting out
+      var q = s * v / W, X = -70 * S + s * v, base = H * ((1 - q) * (1 - q) * h0 + 2 * q * (1 - q) * h1 + q * q * h2);
+      return [X, base + Math.sin(s * 1.05 + ph) * 7 * S + Math.sin(s * 0.47 + ph * 2) * 6 * S];
+    }
+    function ribbon(o) {   // off = to which side it leaves the star, sink = how far its end hangs away, sway = how wide it swings
+      var N = 46, L = o.len * S, up = [], down = [], end;
+      for (var i = 0; i <= N; i++) {
+        var k = i / N, d = k * L, a = way(u - d / v), b = way(u - d / v - 0.05), dx = a[0] - b[0], dy = a[1] - b[1], m = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / m, ny = dx / m;
+        var side = (o.off + o.sink * k * k + Math.sin(d / S * o.k - t * o.w + o.ph) * o.sway * Math.pow(k, 1.15) + Math.sin(d / S * o.k * 2.1 - t * o.w * 1.7 + o.ph) * o.sway * 0.28 * k) * S;
+        var fat = o.fat * S * (1 - 0.5 * Math.pow(1 - k, 9)) * Math.pow(1 - k, 1.25) * (1 + 0.16 * Math.sin(d / S * 0.021 - t * 2.6 + o.ph));
+        up.push([a[0] + nx * (side - fat), a[1] + ny * (side - fat)]); down.push([a[0] + nx * (side + fat), a[1] + ny * (side + fat)]); end = [a[0] + nx * side, a[1] + ny * side];
+      }
+      var g = x.createLinearGradient(up[0][0], up[0][1], end[0], end[1]);
+      for (i = 0; i < o.c.length; i++) g.addColorStop(o.c[i][0], o.c[i][1]);
+      x.fillStyle = g; x.beginPath(); x.moveTo(up[0][0], up[0][1]);
+      for (i = 1; i <= N; i++) x.lineTo(up[i][0], up[i][1]);
+      for (i = N; i >= 0; i--) x.lineTo(down[i][0], down[i][1]);
+      x.closePath(); x.fill();
+    }
+    var B = "111,192,255", G = "251,208,94";
+    for (var e = 0; e < 6; e++) ribbon({ len: 640 - e * 18, off: -5, sink: -8, sway: 21, k: 0.0107, w: 1.54, ph: 0.5, fat: 35 - e * 4.2, c: [[0, "rgba(" + B + ",.062)"], [0.5, "rgba(" + B + ",.030)"], [1, "rgba(" + B + ",0)"]] });   // the glow, from wide and faint to narrow
+    for (e = 0; e < 5; e++) ribbon({ len: 420 - e * 10, off: 6, sink: 27, sway: 14.5, k: 0.0127, w: 1.85, ph: 2.55, fat: 24 - e * 3.2, c: [[0, "rgba(" + G + ",.058)"], [0.5, "rgba(" + G + ",.028)"], [1, "rgba(" + G + ",0)"]] });
+    ribbon({ len: 500, off: -7, sink: -12, sway: 19, k: 0.0110, w: 1.6, ph: 0.7, fat: 12, c: [[0, "rgba(212,240,255,.98)"], [0.28, "rgba(124,208,251,.88)"], [0.66, "rgba(74,159,232,.42)"], [1, "rgba(58,120,216,0)"]] });
+    ribbon({ len: 385, off: 6, sink: 28, sway: 14, k: 0.0130, w: 1.9, ph: 2.6, fat: 9.5, c: [[0, "rgba(255,240,191,.98)"], [0.28, "rgba(251,208,94,.9)"], [0.66, "rgba(240,166,62,.42)"], [1, "rgba(224,138,58,0)"]] });
+    ribbon({ len: 560, off: -13, sink: -26, sway: 25, k: 0.0118, w: 1.9, ph: 1.7, fat: 2.6, c: [[0, "rgba(255,255,255,.75)"], [0.5, "rgba(159,214,255,.34)"], [1, "rgba(159,214,255,0)"]] });
+    ribbon({ len: 460, off: -2, sink: 6, sway: 22, k: 0.0135, w: 2.2, ph: 3.6, fat: 2.1, c: [[0, "rgba(233,247,255,.6)"], [0.5, "rgba(159,214,255,.28)"], [1, "rgba(159,214,255,0)"]] });
+    ribbon({ len: 340, off: 11, sink: 44, sway: 17, k: 0.0150, w: 2.3, ph: 4.4, fat: 2.0, c: [[0, "rgba(255,248,220,.7)"], [0.5, "rgba(255,223,156,.32)"], [1, "rgba(255,223,156,0)"]] });
+
+    var every = 0.1, last = Math.floor(u / every);   // the sparks: born on the tails, then left behind
+    for (var j = Math.max(0, last - 39); j <= last; j++) {
+      var id = j + n * 997, born = j * every, life = mix(1.3, 3.8, rnd(id + 1.3)), age = (u - born) / life; if (age < 0 || age >= 1) continue;
+      var gold = rnd(id + 2.6) < 0.45, p = way(born - mix(0.05, 1.5, rnd(id + 3.7)) * S), w = u - born;
+      var qx = p[0] + mix(-14, 12, rnd(id + 5.2)) * w * S, qy = p[1] + (gold ? mix(4, 24, rnd(id + 7.1)) : mix(-26, 6, rnd(id + 7.1))) * S + mix(3, 13, rnd(id + 9.4)) * w * S + Math.sin(w * 2.4 + id) * 3 * S;
+      var a = Math.pow(Math.sin(Math.PI * Math.pow(age, 0.6)), 0.8) * (0.72 + 0.28 * Math.sin(w * 11 + id)), big = mix(1.15, 2.7, rnd(id + 6.6)) * S;
+      x.globalAlpha = Math.max(0, a); x.fillStyle = gold ? "#ffe3a0" : "#dcf1ff";
+      if (rnd(id + 8.3) < 0.42) glint(qx, qy, big * 3.3, w * 0.7 + id); else { x.beginPath(); x.arc(qx, qy, big, 0, TAU); x.fill(); }
+    }
+
+    var hd = way(u), R = (112 + 9 * Math.sin(t * 2.1)) * S, halo = x.createRadialGradient(hd[0], hd[1], 0, hd[0], hd[1], R);
+    halo.addColorStop(0, "rgba(191,230,255,.6)"); halo.addColorStop(0.2, "rgba(143,208,255,.34)"); halo.addColorStop(0.45, "rgba(111,192,255,.13)"); halo.addColorStop(0.72, "rgba(74,144,224,.04)"); halo.addColorStop(1, "rgba(74,144,224,0)");
+    x.globalAlpha = 1; x.fillStyle = halo; x.beginPath(); x.arc(hd[0], hd[1], R, 0, TAU); x.fill();
+    x.save(); x.translate(hd[0], hd[1]); x.rotate(0.1 + 0.2 * Math.sin(t * 1.25) + 0.05 * Math.sin(t * 2.9)); var big2 = S * (1.08 + 0.035 * Math.sin(t * 2.1)); x.scale(big2, big2);
+    var body = x.createLinearGradient(0, -27, 0, 21); body.addColorStop(0, "#fff"); body.addColorStop(1, "#cfe9ff");
+    x.fillStyle = body; x.fill(SHAPE); x.strokeStyle = "#fff"; x.lineWidth = 1.6; x.stroke(SHAPE); x.globalAlpha = 0.75; x.strokeStyle = "#bfe0fb"; x.lineWidth = 1.5; x.lineCap = "round"; x.stroke(FOLDS); x.restore();
+    x.globalAlpha = 1;
+  }
+
+  /* running it: only while it is in sight; one still picture for people who asked their device for less movement */
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)"), START = FLY * 0.26, t0 = performance.now(), px = 0, py = 0, tx = 0, ty = 0, seen = true, on = 0;
+  function size() {
+    var b = el.parentNode.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(b.width), h = Math.round(b.height);
+    if (w === W && h === H && el.width === Math.round(w * d)) return; W = w; H = h; el.width = Math.round(w * d); el.height = Math.round(h * d); x.setTransform(d, 0, 0, d, 0, 0); plant(); still();
+  }
+  function paint(t) { x.clearRect(0, 0, W, H); sky(t, px, py); comet(t); }
+  function still() { if (calm && calm.matches) paint(FLY * 0.42); }
+  function tick(now) { on = 0; if (!seen || document.hidden || (calm && calm.matches)) return; px += (tx - px) * 0.04; py += (ty - py) * 0.04; paint(START + (now - t0) / 1000); wake(); }
+  function wake() { if (!on) on = requestAnimationFrame(tick); }
+  window.addEventListener("resize", function () { size(); wake(); }); document.addEventListener("visibilitychange", wake);
+  if (window.ResizeObserver) new ResizeObserver(size).observe(el.parentNode);
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; wake(); }).observe(el);
+  if (calm && calm.addEventListener) calm.addEventListener("change", function () { still(); wake(); });
+  if (window.matchMedia && matchMedia("(hover: hover)").matches) el.parentNode.addEventListener("pointermove", function (e) { tx = 0.5 - e.clientX / W; ty = 0.5 - e.clientY / H; }, { passive: true });
+  size(); wake();
+})();
+</script>
 </body>
 </html>
