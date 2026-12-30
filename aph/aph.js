@@ -12,7 +12,10 @@
   function unit() { return w.innerWidth < 720 ? .36 : .42; }
   function W() { return d.documentElement.clientWidth; }
   function H() { return w.innerHeight; }
-  function rnd(a, b) { return a + Math.random() * (b - a); }
+  /* a scene's chances come out of one number, so that the next page can play the same scene on from where this one left it */
+  var seed = 0;
+  function rand() { seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  function rnd(a, b) { return a + rand() * (b - a); }
   function ease(t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
 
   /* ---- pictures: unpacked once, held while a scene needs them ---- */
@@ -41,7 +44,7 @@
     var now = clock(), dt = now - mark, sat = !waiting.length; mark = now;
     if (!away && !sat && dt < .5) step(Math.min(.05, dt));
     else { busy = blind = true; for (dt = Math.min(dt, 180); dt > .001 && !idle(); dt -= .1) { step(Math.min(.1, dt)); for (var k = 0; k < 20 && idle(); k++) await null; } if (idle()) mark -= Math.max(0, dt); busy = blind = false; if (!d.hidden) figures.forEach(function (f) { f.draw(); }); }
-    away = d.hidden; plan();
+    away = d.hidden || idle() && dt > .05; plan();   /* (still owing: what is being fetched is caught up with as soon as it is there) */
   }
   function arm() { if (!frame && !timer && !busy) { if (!away) mark = clock(); plan(); } }
   function next() { return new Promise(function (ok) { waiting.push(ok); if (timer && !d.hidden) { clearTimeout(timer); timer = 0; } arm(); }); }
@@ -88,7 +91,7 @@
 
   /* in on foot, does something in front of us, and off again */
   async function comes(acts) {
-    var dir = Math.random() < .5 ? 1 : -1, r = dir > 0 ? 'r' : '', off = Math.random() < .3; await sheets(['walk' + r, 'stop' + r, 'side' + r, 'go' + r, 'stand', 'blink'].concat(acts, off ? ['run', 'side'] : []));
+    var dir = rand() < .5 ? 1 : -1, r = dir > 0 ? 'r' : '', off = rand() < .3; await sheets(['walk' + r, 'stop' + r, 'side' + r, 'go' + r, 'stand', 'blink'].concat(acts, off ? ['run', 'side'] : []));
     var f = new Figure(), x = dir > 0 ? -110 * unit() : W() + 110 * unit(); canWave = f; x = await walkTo(f, x, W() * (W() < 720 ? rnd(.35, .65) : dir > 0 ? rnd(.14, .42) : rnd(.58, .86)), dir); await stand(f, .5, x);
     for (var i = 0; i < acts.length; i++) { await (acts[i] === 'dance' ? run(S.dance[6] * 2, function (t) { f.at('dance', t, x, floor()); }) : once(f, acts[i], x)); await stand(f, rnd(.7, 1.3), x); }
     canWave = null; tapped = false; if (off) await runOff(f, x); else await walkOff(f, x, dir); f.gone();
@@ -97,7 +100,7 @@
   async function sweeps() { await sheets(['sweep']); var f = new Figure(), x = W() + 130 * unit(), v = PACE * unit() / S.sweep[6]; await run(99, function (t) { var q = x - t * v; f.at('sweep', t, q, floor()); return q < -150 * unit(); }); f.gone(); }
   /* her head out of one side; 0 right, 1 left, 2 top, 3 bottom */
   async function peeps(side) {
-    await sheets(['stand', 'blink']); var f = new Figure(), k = 1.25, z = unit() * k, y = H() * rnd(.38, .72), x = W() * (Math.random() < .5 ? rnd(.12, .3) : rnd(.7, .88)), stay = rnd(1.8, 2.6);
+    await sheets(['stand', 'blink']); var f = new Figure(), k = 1.25, z = unit() * k, y = H() * rnd(.38, .72), x = W() * (rand() < .5 ? rnd(.12, .3) : rnd(.7, .88)), stay = rnd(1.8, 2.6);
     await run(stay + 1.1, function (t) {
       var p = t < .55 ? ease(t / .55) * (1 + .10 * Math.sin(Math.PI * t / .55)) : t < .55 + stay ? 1 : 1 - ease((t - .55 - stay) / .55), n = t > 1.15 && t < 1.28 || t > 1.45 && t < 1.56 ? 'blink' : 'stand', i = Math.floor(t / 1.6 * 12) % 12; if (n === 'blink') i = 0;
       if (side === 0) f.show(n, i, W() + (344 - 305 * p) * z, y, k, -60); else if (side === 1) f.show(n, i, (-344 + 305 * p) * z, y, k, 60); else if (side === 2) f.show(n, i, x, (-367 + 282 * p) * z, k, 180); else f.show(n, i, x, H() + (367 - 290 * p) * z, k, 0);
@@ -106,7 +109,7 @@
   /* comes up from behind an edge with what she needs, stays a while, goes down again: at the lower edge of the screen or on the big picture's */
   async function rises(n, secs, ledge) {
     await sheets([n]); var home = null, c, r, x, over = (S[n][3] - S[n][5] - 1) * unit() / DENSE, y = function () { return H() - over; }; /* (all of it stands on the edge: chair, pond, snails) */ if (ledge) { c = d.querySelector('.game .card'); r = c.getBoundingClientRect(); home = d.createElement('div'); home.className = 'aphledge'; home.style.left = r.left + w.pageXOffset + 'px'; home.style.top = r.top + w.pageYOffset - 150 + 'px'; home.style.width = r.width + 'px'; d.body.appendChild(home); x = r.width * rnd(.12, .5); y = function () { return 151 - over; }; }
-    else x = W() * (W() < 720 ? rnd(.42, .66) : Math.random() < .5 ? rnd(.16, .36) : rnd(.66, .86)); var f = new Figure(home), deep = 285 * unit(), all = secs + 1.8;
+    else x = W() * (W() < 720 ? rnd(.42, .66) : rand() < .5 ? rnd(.16, .36) : rnd(.66, .86)); var f = new Figure(home), deep = 285 * unit(), all = secs + 1.8;
     await run(all, function (t) { var p = ease(t / .9) * (1 - ease((t - all + .9) / .9)); f.at(n, t, x, y() + (1 - p) * deep); }); f.gone(); if (home) home.parentNode.removeChild(home);
   }
   /* the townsman and the horde, from right to left; not a sound */
@@ -118,21 +121,38 @@
 
   /* ---- the visit ---- */
   function onLedge() { var c = d.querySelector('.game .card'); if (!c || W() < 900) return false; var r = c.getBoundingClientRect(); return r.top > 170 && r.top < H() - 60; }
-  function sits(n, secs) { return function () { return rises(n, secs, /^(read|doze|drink|lute|dust)$/.test(n) && onLedge() && Math.random() < .65); }; }
-  var ALL = { sweep: sweeps, read: sits('read', 14.4), doze: sits('doze', 12), drink: sits('drink', 11.2), lute: sits('lute', 12), water: sits('water', 7.6), fish: sits('fish', 10.8), feed: sits('feed', 9.6), dust: sits('dust', 7.2), dance: function () { return comes(['dance']); }, sneeze: function () { return comes(['sneeze']); }, wave: function () { return comes(w.pageYOffset < 160 && Math.random() < .5 ? ['wave', 'point'] : ['wave']); }, chase: chase };
-  /* which one comes next is pure chance, the same one a few times in a row too (the owner, 12-30); nothing is remembered of anybody */
-  try { localStorage.removeItem('aph'); } catch (e) { }   /* (an hour of 12-30 kept the scenes' names) */
-  async function visit() {
-    var names = Object.keys(ALL).concat('peep', 'peep');   /* (a head out of a side: four sides, so twice in the hat) */
-    for (var i = 0; ; i++) {
-      await rest(hurry ? .9 : i ? rnd(20, 45) : rnd(4, 7)); tapped = false;
-      try { var n = names[Math.random() * names.length | 0]; await (ALL[n] || function () { return peeps(Math.random() * 4 | 0); })(); } catch (e) { figures.slice().forEach(function (f) { f.gone(); }); [].forEach.call(d.querySelectorAll('.aphledge'), function (h) { h.parentNode.removeChild(h); }); }   /* a picture that could not be fetched: on to the next scene */
-      canWave = null; putAway();
+  function sits(n, secs) { return function () { var up = rand() < .65; return rises(n, secs, up && /^(read|doze|drink|lute|dust)$/.test(n) && onLedge()); }; }
+  var ALL = { sweep: sweeps, read: sits('read', 14.4), doze: sits('doze', 12), drink: sits('drink', 11.2), lute: sits('lute', 12), water: sits('water', 7.6), fish: sits('fish', 10.8), feed: sits('feed', 9.6), dust: sits('dust', 7.2), dance: function () { return comes(['dance']); }, sneeze: function () { return comes(['sneeze']); }, wave: function () { return comes(rand() < .5 ? ['wave', 'point'] : ['wave']); }, chase: chase };
+  /* Which one comes next is pure chance, the same one a few times in a row too (the owner, 12-30). And she goes on from page to page ("let everything carry across pages"): as a page is left, the scene, its number and
+     how far it was are put down for this tab alone (sessionStorage: gone with it), and the next page plays it on from there, the time between counted in */
+  var playing = null, turn = 0;
+  function left() {
+    try { if (playing) sessionStorage.setItem('aph', JSON.stringify(playing.rest ? { rest: playing.until - age, at: Date.now(), quick: hurry } : { n: playing.n, seed: playing.seed, t: age - playing.from + (away || d.hidden ? Math.max(0, clock() - mark) : 0), at: Date.now(), quick: hurry })); } catch (e) { }
+  }
+  function found() {
+    try { var s = JSON.parse(sessionStorage.getItem('aph')); sessionStorage.removeItem('aph'); var how = performance.getEntriesByType('navigation')[0]; if (!s || how && how.type === 'reload') return null;   /* (a refresh is a new chance) */ s.gone = (Date.now() - s.at) / 1000; return s.gone >= 0 && s.gone < 60 ? s : null; } catch (e) { return null; }
+  }
+  try { localStorage.removeItem('aph'); } catch (e) { }   /* (an hour of 12-30 kept the scenes' names there) */
+  async function visit(on) {
+    var mine = ++turn, names = Object.keys(ALL).concat('peep', 'peep'), first = true;   /* (a head out of a side: four sides, so twice in the hat) */
+    if (on && on.quick) hurry = true;
+    for (;;) {
+      var play = null, wait = hurry ? .9 : first ? 4 + Math.random() * 3 : 20 + Math.random() * 25;
+      if (first && on && on.n) play = on; else if (first && on) wait = Math.max(.2, on.rest - on.gone);
+      if (!play) { playing = { rest: true, until: age + wait }; await rest(wait); play = { n: names[Math.random() * names.length | 0], seed: Math.random() * 4294967296 | 0 }; }
+      else { mark = clock() - (play.t + play.gone); away = true; }
+      first = false; tapped = false; seed = play.seed; playing = { n: play.n, seed: play.seed, from: age };
+      try { await (ALL[play.n] || function () { return peeps(rand() * 4 | 0); })(); } catch (e) { clear(); }   /* a picture that could not be fetched: on to the next scene */
+      canWave = null; putAway(); if (mine !== turn) return;
     }
   }
+  function clear() { figures.slice().forEach(function (f) { f.gone(); }); [].forEach.call(d.querySelectorAll('.aphledge'), function (h) { h.parentNode.removeChild(h); }); }
+  w.addEventListener('pagehide', left);
+  /* back to a page the browser had kept whole: what it was playing then is put away, and it goes on from where the other page was left */
+  w.addEventListener('pageshow', function (e) { if (!e.persisted) return; var s = found(); if (!s) return; waiting = []; pauses = []; clear(); canWave = null; tapped = false; putAway(); visit(s); });
   d.addEventListener('click', function (e) { if (!canWave || e.target.closest && e.target.closest('a,button,summary,input')) return; var r = canWave.el.getBoundingClientRect(); if (e.clientX > r.left + r.width * .1 && e.clientX < r.right - r.width * .1 && e.clientY > r.top && e.clientY < r.bottom) tapped = true; });
   if (calm.addEventListener) calm.addEventListener('change', function () { if (calm.matches) { stage.style.display = 'none'; } else stage.style.display = ''; });
-  w.aphelia = { visit: function () { return { age: age, figures: figures, pix: Object.keys(pix), waiting: waiting.length, pauses: pauses.map(function (q) { return q.at - age; }) }; }, comes: comes, sweeps: sweeps, peeps: peeps, rises: rises, chase: chase };
-  var begin = function () { mark = clock(); visit(); };
-  if (d.readyState === 'complete') begin(); else w.addEventListener('load', begin);
+  w.aphelia = { visit: function () { return { age: age, playing: playing, figures: figures, pix: Object.keys(pix), waiting: waiting.length, pauses: pauses.map(function (q) { return q.at - age; }) }; }, comes: comes, sweeps: sweeps, peeps: peeps, rises: rises, chase: chase };
+  var from = found(), begin = function () { mark = clock(); visit(from); };
+  if (from || d.readyState === 'complete') begin(); else w.addEventListener('load', begin);
 })();

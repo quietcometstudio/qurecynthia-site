@@ -145,11 +145,21 @@
   html.sysfont .eyebrow { letter-spacing: 0.04em; }
   /* Russian and Ukrainian: Fredoka has no Cyrillic, so everything set in Fredoka is set in Nunito instead and a heading never mixes two fonts */
   html[lang="ru"] :is(h1, h2, h3, .pill, .studio, .home, a.home), html[lang="uk"] :is(h1, h2, h3, .pill, .studio, .home, a.home) { font-family: "Nunito", system-ui, sans-serif; font-weight: 700; }
+
+  /* on every page (the owner, 12-30): Aphelia walks about (aph.js): the strip she keeps to, the edge of the big picture, one figure. Nothing of it can be tapped by mistake: taps go through to what lies below */
+  .aphstage { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 40; }
+  .aphledge { position: absolute; height: 151px; overflow: hidden; pointer-events: none; z-index: 39; }
+  .aphfig { position: absolute; left: 0; top: 0; will-change: transform; }
+  /* and the sky moves behind a page's head (sky.js) */
+  .skyed { position: relative; overflow: hidden; }
+  .skyed > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .skyed > .wrap { position: relative; }
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="top skyed">
+  <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap">
     <img src="/media/qurecynthia_icon_512.png" alt="El ícono de Qurecynthia: la reina Fraxxenus, con cabello rojo y cuernos" width="96" height="96">
     <div class="titles">
@@ -262,5 +272,7 @@
     </details>
   </div>
 </footer>
+<script src="/aph/sky.js?1" defer></script>
+<script src="/aph/aph.js?4" defer></script>
 </body>
 </html>
