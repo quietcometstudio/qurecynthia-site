@@ -124,11 +124,14 @@
   .aphledge { position: absolute; height: 151px; overflow: hidden; pointer-events: none; z-index: 39; }
   .aphfig { position: absolute; left: 0; top: 0; will-change: transform; }
 
-  /* Nexus answers when tapped, and only this */
+  /* they answer when tapped (the owner's words 12-30: Nexus only "Yes?"; Ellia, Sako and Kiyomi one line each) */
   .who { appearance: none; border: 0; background: none; padding: 0; margin: 0; color: inherit; font: inherit; width: 100%; cursor: pointer; position: relative; display: flex; justify-content: center; border-radius: 14px; }
   .who:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
   .say { position: absolute; left: 58%; top: 2%; padding: 7px 14px 8px; border-radius: 16px 16px 16px 4px; background: var(--cream); color: #1a2238; font: 600 17px/1.2 "Fredoka", "Nunito", system-ui, sans-serif; opacity: 0; transform: translateY(5px) scale(.94); transition: opacity .16s, transform .16s; pointer-events: none; white-space: nowrap; }
+  .say.up { left: 50%; top: auto; bottom: 90%; width: max-content; max-width: 96%; white-space: normal; text-align: center; text-wrap: balance; border-radius: 16px; transform: translate(-50%, 5px) scale(.94); }
+  .say.up::after { content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -8px; border: 8px solid transparent; border-top-color: var(--cream); border-bottom: 0; }
   .who.on .say { opacity: 1; transform: none; }
+  .who.on .say.up { transform: translate(-50%, 0); }
 
   /* the game */
   .game { margin-top: -26px; position: relative; }
@@ -232,9 +235,9 @@
     <h2>你會遇到的人</h2>
     <ul>
       <li><button class="who" type="button" aria-label="奈克薩斯"><img src="/img/nexus.webp" width="540" height="578" loading="lazy" alt=""><span class="say" aria-live="polite" data-say="嗯？"></span></button><b>奈克薩斯</b></li>
-      <li><img src="/img/ellia.webp" width="540" height="578" loading="lazy" alt=""><b>艾莉婭</b></li>
-      <li><img src="/img/sako.webp" width="540" height="578" loading="lazy" alt=""><b>莎子</b></li>
-      <li><img src="/img/kiyomi.webp" width="540" height="578" loading="lazy" alt=""><b>清美</b></li>
+      <li><button class="who" type="button" aria-label="艾莉婭"><img src="/img/ellia.webp" width="540" height="578" loading="lazy" alt=""><span class="say up" aria-live="polite" data-say="什、什麼？我才沒在看你。"></span></button><b>艾莉婭</b></li>
+      <li><button class="who" type="button" aria-label="莎子"><img src="/img/sako.webp" width="540" height="578" loading="lazy" alt=""><span class="say up" aria-live="polite" data-say="隨時可以出發！"></span></button><b>莎子</b></li>
+      <li><button class="who" type="button" aria-label="清美"><img src="/img/kiyomi.webp" width="540" height="578" loading="lazy" alt=""><span class="say up" style="bottom:101%" aria-live="polite" data-say="……嗯。"></span></button><b>清美</b></li>
     </ul>
   </section>
 
@@ -413,7 +416,7 @@
   size(); wake();
 })();
 /* Nexus answers when tapped, and only this */
-document.querySelectorAll('.who').forEach(function (b) { var s = b.querySelector('.say'), t = 0; b.addEventListener('click', function () { s.textContent = s.dataset.say; b.classList.add('on'); clearTimeout(t); t = setTimeout(function () { b.classList.remove('on'); }, 2200); }); });
+document.querySelectorAll('.who').forEach(function (b) { var s = b.querySelector('.say'), t = 0; b.addEventListener('click', function () { s.textContent = s.dataset.say; b.classList.add('on'); clearTimeout(t); t = setTimeout(function () { b.classList.remove('on'); }, 1900 + 40 * s.dataset.say.length); }); });
 </script>
 <script src="/aph/aph.js?3" defer></script>
 </body>
