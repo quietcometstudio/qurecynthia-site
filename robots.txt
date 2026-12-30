@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://qurecynthia.com/sitemap.xml
+Sitemap: https://quietcometstudio.com/sitemap.xml
