@@ -1,9 +1,10 @@
 /* APHELIA WALKS ABOUT ON THE PAGE (12-30, the owner's wish). She keeps to the lower edge of the SCREEN, now and then to the edge of the big picture; one small scene, then a good while of nothing; another order on every visit. Never a sound. Nothing at all for whoever asked for less movement or saves data.
-   Pictures: /aph/*.webp, one sheet a movement, fetched only when it is needed (Tools/drafts/site/studio/moves: film.ps1 draws, sheets.ps1 packs). Speed is tied to her feet: PACE and DASH units a round. */
+   Pictures: /aph/*.webp, one sheet a movement, fetched only when it is needed (Tools/drafts/site/studio/moves: film.ps1 draws, sheets.ps1 packs). Speed is tied to her feet: PACE and DASH units a round.
+   Drawn on canvas, whole and at once: a background picture swapped so often leaves holes for a moment while the browser unpacks it (the owner, 12-30: "she flickers"). Her time goes on while the page is hidden ("let them progress when i switch tabs"), and every visit begins with another scene than the last ones. */
 (function () {
   'use strict';
   /* name: [pictures, columns, width, height, her middle, the floor, seconds a round], in the sheets' own pixels */
-  var S = {"walk":[24,22,159,218,59.9,207.2,1],"walkr":[24,20,178,218,117.7,207.2,1],"go":[12,12,159,218,59.9,207.2,0.525],"gor":[12,12,178,218,117.7,207.2,0.525],"stop":[11,11,158,218,59.9,207.2,0.475],"stopr":[11,11,177,218,116.9,207.2,0.475],"side":[1,1,151,217,59.9,207.2,1],"sider":[1,1,174,217,114,207.2,1],"run":[24,20,178,229,80.7,214.6,0.95],"sweep":[40,18,194,217,105.1,205,1.7],"stand":[12,12,191,219,75.5,206.5,1.6],"blink":[1,1,191,219,75.5,206.5,1],"wave":[42,18,191,219,75.5,206.5,2.6],"point":[42,18,191,219,75.5,206.5,2.6],"lute":[56,18,191,219,75.5,206.5,4],"dance":[48,17,205,227,84.4,214.6,4],"sneeze":[58,18,191,222,75.5,209.4,3.6],"read":[48,18,192,211,76.2,194.6,4.8],"doze":[32,18,197,221,79.2,201.3,4],"drink":[34,18,191,211,75.5,195.4,2.8],"dust":[24,23,151,218,60.7,207.9,1.43],"water":[28,17,208,215,115.4,205,1.9],"fish":[28,13,259,222,167.2,205.7,1.8],"feed":[58,18,198,226,105.8,207.2,4.8],"silas":[24,24,146,237,88.1,222,0.95],"g1":[16,16,97,116,51.8,108,0.77],"g2":[16,16,112,111,52.5,103.6,0.8],"g3":[16,16,100,107,51.1,99.9,0.7],"g4":[16,16,97,114,48.8,105.8,0.77],"g5":[16,16,92,100,43.7,92.5,0.74],"g6":[16,16,110,134,54,125.1,0.83],"g7":[16,16,106,126,54,117.7,0.78]};
+  var S = {"walk":[48,22,159,218,59.9,207.2,1],"walkr":[48,20,178,218,117.7,207.2,1],"go":[25,22,159,218,59.9,207.2,0.525],"gor":[25,20,178,218,117.7,207.2,0.525],"stop":[23,22,158,218,59.9,207.2,0.475],"stopr":[23,20,177,218,116.9,207.2,0.475],"side":[1,1,151,217,59.9,207.2,1],"sider":[1,1,174,217,114,207.2,1],"run":[48,20,178,229,80.7,214.6,0.95],"sweep":[60,18,194,217,105.1,205,1.7],"stand":[12,12,191,219,75.5,206.5,1.6],"blink":[1,1,191,219,75.5,206.5,1],"wave":[42,18,191,219,75.5,206.5,2.6],"point":[42,18,191,219,75.5,206.5,2.6],"lute":[56,18,191,219,75.5,206.5,4],"dance":[48,17,205,227,84.4,214.6,4],"sneeze":[58,18,191,222,75.5,209.4,3.6],"read":[48,18,192,211,76.2,194.6,4.8],"doze":[32,18,197,221,79.2,201.3,4],"drink":[34,18,191,211,75.5,195.4,2.8],"dust":[24,23,151,218,60.7,207.9,1.43],"water":[28,17,208,215,115.4,205,1.9],"fish":[28,13,259,222,167.2,205.7,1.8],"feed":[58,18,198,226,105.8,207.2,4.8],"silas":[48,24,146,237,88.1,222,0.95],"g1":[16,16,97,116,51.8,108,0.77],"g2":[16,16,112,111,52.5,103.6,0.8],"g3":[16,16,100,107,51.1,99.9,0.7],"g4":[16,16,97,114,48.8,105.8,0.77],"g5":[16,16,92,100,43.7,92.5,0.74],"g6":[16,16,110,134,54,125.1,0.83],"g7":[16,16,106,126,54,117.7,0.78]};
   var d = document, w = window, con = navigator.connection || {}, calm = w.matchMedia('(prefers-reduced-motion: reduce)');
   if (calm.matches || con.saveData || /2g/.test(con.effectiveType || '') || !w.requestAnimationFrame || !w.Promise) return;
   var DENSE = .666, PACE = 146, DASH = 506, MID = .2377, hurry = /[#&]aph\b/.test(location.hash);   /* #aph: hardly any waiting, to look at everything */
@@ -14,28 +15,56 @@
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function ease(t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
 
-  /* ---- pictures ---- */
-  var got = {};
-  function sheet(n) { return got[n] || (got[n] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { (i.decode ? i.decode() : Promise.resolve()).then(ok, ok); }; i.onerror = no; i.src = '/aph/' + n + '.webp'; })); }
+  /* ---- pictures: unpacked once, held while a scene needs them ---- */
+  var got = {}, pix = {}, V = 2;   /* V: a new number when the sheets change */
+  function sheet(n) {
+    return got[n] || (got[n] = new Promise(function (ok, no) {
+      var i = new Image(); i.onerror = function () { delete got[n]; no(new Error(n)); }; i.src = '/aph/' + n + '.webp?' + V;
+      i.onload = function () { var have = function (p) { pix[n] = p; ok(); }; if (w.createImageBitmap) createImageBitmap(i).then(have, function () { have(i); }); else have(i); };
+    }));
+  }
   function sheets(l) { return Promise.all(l.map(sheet)); }
+  function putAway() { for (var n in pix) if (n !== 'stand' && n !== 'blink') { if (pix[n].close) pix[n].close(); delete pix[n]; delete got[n]; } }
 
-  /* ---- the clock: stands still while the page is hidden ---- */
-  var waiting = [], last = 0;
-  function tick(t) { var dt = last ? Math.min(.05, (t - last) / 1000) : 0, l = waiting; last = t; waiting = []; for (var i = 0; i < l.length; i++) l[i](dt); }
-  function next() { return new Promise(function (ok) { waiting.push(ok); if (waiting.length === 1) requestAnimationFrame(tick); }); }
+  /* ---- the clock: her own seconds. In sight a beat is one picture of the screen; hidden (another tab, another window) it beats now and then and makes up for what went by, in small steps ---- */
+  var age = 0, waiting = [], pauses = [], figures = [], mark = 0, away = d.hidden, frame = 0, timer = 0, busy = false, blind = false;
+  function clock() { return performance.now() / 1000; }
+  function step(dt) { age += dt; var l = waiting, p = pauses; waiting = []; pauses = []; l.forEach(function (ok) { ok(dt); }); p.forEach(function (q) { if (age >= q.at) q.ok(); else pauses.push(q); }); }
+  function idle() { return !waiting.length && !pauses.length; }   /* nobody asks for the time: something is being fetched */
+  function plan() {
+    if (frame || timer || busy || idle()) return;
+    if (d.hidden) timer = setTimeout(beat, 1000); else if (waiting.length) frame = requestAnimationFrame(beat);
+    else timer = setTimeout(beat, Math.max(20, Math.min.apply(null, pauses.map(function (q) { return q.at - age; })) * 1000));
+  }
+  async function beat() {
+    if (frame) cancelAnimationFrame(frame); if (timer) clearTimeout(timer); frame = timer = 0; if (busy) return;
+    var now = clock(), dt = now - mark, sat = !waiting.length; mark = now;
+    if (!away && !sat && dt < .5) step(Math.min(.05, dt));
+    else { busy = blind = true; for (dt = Math.min(dt, 180); dt > .001 && !idle(); dt -= .1) { step(Math.min(.1, dt)); for (var k = 0; k < 20 && idle(); k++) await null; } if (idle()) mark -= Math.max(0, dt); busy = blind = false; if (!d.hidden) figures.forEach(function (f) { f.draw(); }); }
+    away = d.hidden; plan();
+  }
+  function arm() { if (!frame && !timer && !busy) { if (!away) mark = clock(); plan(); } }
+  function next() { return new Promise(function (ok) { waiting.push(ok); if (timer && !d.hidden) { clearTimeout(timer); timer = 0; } arm(); }); }
+  function rest(secs) { return new Promise(function (ok) { pauses.push({ at: age + secs, ok: ok }); arm(); }); }
+  d.addEventListener('visibilitychange', function () { if (d.hidden) away = true; beat(); });
+  setInterval(function () { if (waiting.length && !busy && clock() - mark > .9) beat(); }, 1000);   /* a covered window calls itself in sight and yet is given no pictures */
   /* runs f(seconds) picture by picture until so many seconds are over, or f says true */
   async function run(secs, f) { var t = 0; for (;;) { if (f(Math.min(t, secs)) === true || t >= secs) return t; t += await next(); } }
 
-  /* ---- one figure ---- */
-  function Figure(home) { this.el = d.createElement('div'); this.el.className = 'aphfig'; (home || stage).appendChild(this.el); this.now = ''; }
-  Figure.prototype.show = function (n, i, x, y, k, deg) {
-    var s = S[n], z = (k || 1) * unit() / DENSE, e = this.el.style; i = Math.max(0, Math.min(s[0] - 1, i | 0));
-    if (this.now !== n) { this.now = n; e.width = s[2] + 'px'; e.height = s[3] + 'px'; e.backgroundImage = 'url(/aph/' + n + '.webp)'; e.transformOrigin = s[4] + 'px ' + s[5] + 'px'; }
-    e.backgroundPosition = -(i % s[1]) * s[2] + 'px ' + -(i / s[1] | 0) * s[3] + 'px';
-    e.transform = 'translate3d(' + (x - s[4]).toFixed(2) + 'px,' + (y - s[5]).toFixed(2) + 'px,0) rotate(' + (deg || 0) + 'deg) scale(' + z.toFixed(4) + ')'; this.x = x; this.y = y;
+  /* ---- one figure: a canvas as large as one picture, as fine as the screen ---- */
+  function Figure(home) { this.el = d.createElement('canvas'); this.el.className = 'aphfig'; this.pen = this.el.getContext('2d'); (home || stage).appendChild(this.el); this.now = ''; this.want = null; figures.push(this); }
+  Figure.prototype.show = function (n, i, x, y, k, deg) { this.want = [n, Math.max(0, Math.min(S[n][0] - 1, i | 0)), x, y, k || 1, deg || 0]; this.x = x; this.y = y; if (!blind && !d.hidden) this.draw(); };
+  Figure.prototype.draw = function () {
+    var q = this.want; if (!q || !pix[q[0]]) return; var n = q[0], i = q[1], s = S[n], fine = Math.min(3, w.devicePixelRatio || 1), z = q[4] * unit() / DENSE, a = Math.ceil(s[2] * z * fine), b = Math.ceil(s[3] * z * fine), key = n + i + '/' + a, c = this.el, e = c.style;
+    if (this.now !== key) {
+      this.now = key; if (c.width !== a || c.height !== b) { c.width = a; c.height = b; e.width = a / fine + 'px'; e.height = b / fine + 'px'; } else this.pen.clearRect(0, 0, a, b);
+      this.pen.imageSmoothingQuality = 'high'; this.pen.drawImage(pix[n], i % s[1] * s[2], (i / s[1] | 0) * s[3], s[2], s[3], 0, 0, s[2] * z * fine, s[3] * z * fine);
+    }
+    var l = q[2] - s[4] * z, t = q[3] - s[5] * z; if (q[5]) e.transformOrigin = s[4] * z + 'px ' + s[5] * z + 'px'; else { l = Math.round(l * fine) / fine; t = Math.round(t * fine) / fine; }   /* on whole points of the screen: no shimmer */
+    e.transform = 'translate3d(' + l.toFixed(3) + 'px,' + t.toFixed(3) + 'px,0)' + (q[5] ? ' rotate(' + q[5] + 'deg)' : '');
   };
   Figure.prototype.at = function (n, t, x, y, k, deg) { var s = S[n]; this.show(n, Math.floor(t / s[6] * s[0]) % s[0], x, y, k, deg); };
-  Figure.prototype.gone = function () { if (this.el.parentNode) this.el.parentNode.removeChild(this.el); };
+  Figure.prototype.gone = function () { var i = figures.indexOf(this); if (i >= 0) figures.splice(i, 1); if (this.el.parentNode) this.el.parentNode.removeChild(this.el); };
 
   /* ---- what she can do ---- */
   var tapped = false, canWave = null;   /* the figure one may tap just now */
@@ -91,18 +120,25 @@
   function onLedge() { var c = d.querySelector('.game .card'); if (!c || W() < 900) return false; var r = c.getBoundingClientRect(); return r.top > 170 && r.top < H() - 60; }
   function sits(n, secs) { return function () { return rises(n, secs, /^(read|doze|drink|lute|dust)$/.test(n) && onLedge() && Math.random() < .65); }; }
   function mix(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.random() * (i + 1) | 0, a = l[i]; l[i] = l[j]; l[j] = a; } return l; }
+  var ALL = { sweep: sweeps, read: sits('read', 14.4), doze: sits('doze', 12), drink: sits('drink', 11.2), lute: sits('lute', 12), water: sits('water', 7.6), fish: sits('fish', 10.8), feed: sits('feed', 9.6), dust: sits('dust', 7.2), dance: function () { return comes(['dance']); }, sneeze: function () { return comes(['sneeze']); }, wave: function () { return comes(w.pageYOffset < 160 && Math.random() < .5 ? ['wave', 'point'] : ['wave']); }, chase: chase };
+  /* what this reader saw last, only the scenes' names, kept in their own browser: the next visit begins with something else */
+  function seen() { try { return (localStorage.getItem('aph') || '').split(' ').filter(function (n) { return ALL[n]; }); } catch (e) { return []; } }
+  function saw(n) { try { localStorage.setItem('aph', [n].concat(seen().filter(function (o) { return o !== n; })).slice(0, 9).join(' ')); } catch (e) { } }
   async function visit() {
-    var pause = function (a, b) { return new Promise(function (ok) { setTimeout(ok, hurry ? 900 : rnd(a, b) * 1000); }); };
-    await pause(4, 7); await comes(w.pageYOffset < 160 && Math.random() < .5 ? ['wave', 'point'] : ['wave']);
     for (var turn = 0; ; turn++) {
-      var sides = mix([0, 1, 2, 3]), l = mix([sweeps, sits('read', 14.4), sits('doze', 12), sits('drink', 11.2), sits('lute', 12), sits('water', 7.6), sits('fish', 10.8), sits('feed', 9.6), sits('dust', 7.2), function () { return comes(['dance']); }, function () { return comes(['sneeze']); }, function () { return comes(['wave']); }].concat(turn ? [] : [chase]));
-      [1, 4, 8, 12].forEach(function (at, i) { l.splice(at, 0, function () { return peeps(sides[i]); }); });
-      for (var i = 0; i < l.length; i++) { await pause(20, 45); tapped = false; await l[i](); canWave = null; }
+      var sides = mix([0, 1, 2, 3]), old = seen(), l = mix(Object.keys(ALL).filter(function (n) { return !turn || n !== 'chase'; }));
+      if (!turn) { l.sort(function (a, b) { return (old.indexOf(a) + 1 ? 20 - old.indexOf(a) : 0) - (old.indexOf(b) + 1 ? 20 - old.indexOf(b) : 0); }); if (l[0] === 'chase') { l[0] = l[1]; l[1] = 'chase'; } }   /* what was seen longest ago comes first; the horde never before her */
+      [2, 5, 9, 12].forEach(function (at, i) { l.splice(at, 0, sides[i]); });
+      for (var i = 0; i < l.length; i++) {
+        await rest(hurry ? .9 : turn || i ? rnd(20, 45) : rnd(4, 7)); tapped = false;
+        try { if (ALL[l[i]]) { saw(l[i]); await ALL[l[i]](); } else await peeps(l[i]); } catch (e) { figures.slice().forEach(function (f) { f.gone(); }); [].forEach.call(d.querySelectorAll('.aphledge'), function (h) { h.parentNode.removeChild(h); }); }   /* a picture that could not be fetched: on to the next scene */
+        canWave = null; putAway();
+      }
     }
   }
   d.addEventListener('click', function (e) { if (!canWave || e.target.closest && e.target.closest('a,button,summary,input')) return; var r = canWave.el.getBoundingClientRect(); if (e.clientX > r.left + r.width * .1 && e.clientX < r.right - r.width * .1 && e.clientY > r.top && e.clientY < r.bottom) tapped = true; });
   if (calm.addEventListener) calm.addEventListener('change', function () { if (calm.matches) { stage.style.display = 'none'; } else stage.style.display = ''; });
-  w.aphelia = { comes: comes, sweeps: sweeps, peeps: peeps, rises: rises, chase: chase };
-  var begin = function () { visit().catch(function () { stage.textContent = ''; }); };
+  w.aphelia = { visit: function () { return { age: age, figures: figures, pix: Object.keys(pix), waiting: waiting.length, pauses: pauses.map(function (q) { return q.at - age; }) }; }, comes: comes, sweeps: sweeps, peeps: peeps, rises: rises, chase: chase };
+  var begin = function () { mark = clock(); visit(); };
   if (d.readyState === 'complete') begin(); else w.addEventListener('load', begin);
 })();
