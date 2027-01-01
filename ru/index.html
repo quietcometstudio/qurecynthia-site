@@ -110,6 +110,32 @@
   .now p { grid-column: 2; grid-row: 1 / span 2; margin: 0; color: var(--soft); max-width: 66ch; }
   @media (max-width: 720px) { .now div { grid-template-columns: 1fr; padding: 20px; } .now p { grid-column: 1; grid-row: auto; margin-top: 6px; } }
 
+  /* THE ROAD TO LAUNCH (the owner, 12-30): a lantern for each build, the finished ones lit, the one that is being made flickers, the rest dark, the gate at the end. No dates, no numbers. The names: road.tsv; drawn by build_site.ps1 (Road-Html) */
+  .road { padding-block: 64px 0; }
+  .road h2 { font-size: clamp(26px, 3.6vw, 36px); }
+  .road > p { margin: 8px 0 0; color: var(--soft); max-width: 76ch; text-wrap: pretty; }
+  .road ol { list-style: none; margin: 22px 0 0; padding: 0 10px; position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #0d1528 0, #16213d 128px, #121c34 129px); }
+  .road .land { position: absolute; left: 0; top: 0; width: 100%; height: 206px; pointer-events: none; }
+  .road .up { display: none; }
+  .road li { position: relative; min-width: 0; padding: 204px 7px 24px; text-align: center; }
+  .road li b { display: block; font: 600 18px/1.25 "Fredoka", "Nunito", system-ui, sans-serif; color: var(--cream); text-wrap: balance; overflow-wrap: break-word; }
+  html:is([lang="ru"], [lang="uk"]) .road li b { font-weight: 700; }   /* (Nunito there, as their headings) */
+  .road .next b { color: var(--gold); } .road .end b { color: var(--soft); }
+  .road li svg { position: absolute; left: 50%; top: calc(var(--y) - 101px); width: 60px; height: 104px; margin-left: -30px; overflow: visible; }
+  .road .end svg { width: 104px; height: 114px; margin-left: -52px; top: calc(var(--y) - 110px); }
+  .road .lit::before, .road .next::before { content: ""; position: absolute; left: 50%; top: calc(var(--y) - 24px); width: 150px; height: 52px; margin-left: -75px; background: radial-gradient(closest-side, rgba(255, 205, 110, .34), rgba(255, 190, 90, .13) 55%, rgba(255, 190, 90, 0)); }   /* its light on the ground */
+  @keyframes flicker { 0%, 100% { opacity: .96; } 9% { opacity: .7; } 15% { opacity: .9; } 24% { opacity: .5; } 33% { opacity: .84; } 47% { opacity: 1; } 56% { opacity: .62; } 64% { opacity: .88; } 76% { opacity: .42; } 86% { opacity: .8; } }
+  .road .next .fire, .road .next::before { animation: flicker 4.6s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .road .next .fire, .road .next::before { animation: none; opacity: .66; } }
+  @media (max-width: 860px) {   /* on a phone the road climbs: what is finished stands at the foot of it, the gate at the top */
+    .road ol { display: flex; flex-direction: column-reverse; padding: 14px 0 20px; background: linear-gradient(180deg, #111b33, #0f182d); }
+    .road .across { display: none; } .road .up { display: block; top: 14px; height: calc(100% - 14px); width: 150px; }
+    .road li { height: 74px; padding: 0 18px 0 158px; display: flex; align-items: center; text-align: left; }
+    .road li b { font-size: 19px; padding-top: 14px; }
+    .road li svg { left: var(--x); top: -6px; width: 42px; height: 73px; margin-left: -21px; } .road .end { height: 92px; padding-bottom: 18px; } .road .end svg { left: 75px; width: 80px; height: 88px; margin-left: -40px; top: -6px; }
+    .road .lit::before, .road .next::before { left: var(--x); top: 46px; width: 96px; height: 38px; margin-left: -48px; }
+  }
+
   /* some people of the game */
   .cast { padding-block: 64px 0; }
   .cast h2 { font-size: clamp(26px, 3.6vw, 36px); }
@@ -230,10 +256,11 @@
   <section class="wrap now">
     <div>
       <h2>Над чем мы сейчас работаем</h2>
-      <span>Декабрь 2026</span>
+      <span>Январь 2027</span>
       <p>Горожане и гоблины уже нарисованы заново. Теперь очередь вашего героя: будет больше причёсок и новый способ создать персонажа.</p>
     </div>
   </section>
+
 
   <section class="wrap cast">
     <h2>С кем ты познакомишься</h2>
@@ -287,7 +314,9 @@
 /* Nexus answers when tapped, and only this */
 document.querySelectorAll('.who').forEach(function (b) { var s = b.querySelector('.say'), t = 0; b.addEventListener('click', function () { s.textContent = s.dataset.say; b.classList.add('on'); clearTimeout(t); t = setTimeout(function () { b.classList.remove('on'); }, 1900 + 40 * s.dataset.say.length); }); });
 </script>
-<script src="/aph/sky.js?1" defer></script>
-<script src="/aph/aph.js?4" defer></script>
+
+<script src="/aph/sky.js?2" defer></script>
+<script src="/aph/aph.js?5" defer></script>
+
 </body>
 </html>

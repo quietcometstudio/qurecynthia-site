@@ -22,8 +22,10 @@
   var got = {}, pix = {}, V = 2;   /* V: a new number when the sheets change */
   function sheet(n) {
     return got[n] || (got[n] = new Promise(function (ok, no) {
-      var i = new Image(); i.onerror = function () { delete got[n]; no(new Error(n)); }; i.src = '/aph/' + n + '.webp?' + V;
-      i.onload = function () { var have = function (p) { pix[n] = p; ok(); }; if (w.createImageBitmap) createImageBitmap(i).then(have, function () { have(i); }); else have(i); };
+      var from = '/aph/' + n + '.webp?' + V, have = function (p) { pix[n] = p; ok(); };
+      function plain() { var i = new Image(); i.onerror = function () { delete got[n]; no(new Error(n)); }; i.onload = function () { have(i); }; i.src = from; }
+      /* from the file's own bytes: the browser unpacks those beside the page, not in the middle of a step of hers */
+      if (w.createImageBitmap && w.fetch) fetch(from).then(function (r) { if (!r.ok) throw r; return r.blob(); }).then(createImageBitmap).then(have).catch(plain); else plain();
     }));
   }
   function sheets(l) { return Promise.all(l.map(sheet)); }
@@ -56,14 +58,14 @@
 
   /* ---- one figure: a canvas as large as one picture, as fine as the screen ---- */
   function Figure(home) { this.el = d.createElement('canvas'); this.el.className = 'aphfig'; this.pen = this.el.getContext('2d'); (home || stage).appendChild(this.el); this.now = ''; this.want = null; figures.push(this); }
-  Figure.prototype.show = function (n, i, x, y, k, deg) { this.want = [n, Math.max(0, Math.min(S[n][0] - 1, i | 0)), x, y, k || 1, deg || 0]; this.x = x; this.y = y; if (!blind && !d.hidden) this.draw(); };
+  Figure.prototype.show = function (n, i, x, y, k, deg) { this.goes = Math.abs(x - this.x) > .01; this.want = [n, Math.max(0, Math.min(S[n][0] - 1, i | 0)), x, y, k || 1, deg || 0]; this.x = x; this.y = y; if (!blind && !d.hidden) this.draw(); };
   Figure.prototype.draw = function () {
     var q = this.want; if (!q || !pix[q[0]]) return; var n = q[0], i = q[1], s = S[n], fine = Math.min(3, w.devicePixelRatio || 1), z = q[4] * unit() / DENSE, a = Math.ceil(s[2] * z * fine), b = Math.ceil(s[3] * z * fine), key = n + i + '/' + a, c = this.el, e = c.style;
     if (this.now !== key) {
       this.now = key; if (c.width !== a || c.height !== b) { c.width = a; c.height = b; e.width = a / fine + 'px'; e.height = b / fine + 'px'; } else this.pen.clearRect(0, 0, a, b);
       this.pen.imageSmoothingQuality = 'high'; this.pen.drawImage(pix[n], i % s[1] * s[2], (i / s[1] | 0) * s[3], s[2], s[3], 0, 0, s[2] * z * fine, s[3] * z * fine);
     }
-    var l = q[2] - s[4] * z, t = q[3] - s[5] * z; if (q[5]) e.transformOrigin = s[4] * z + 'px ' + s[5] * z + 'px'; else { l = Math.round(l * fine) / fine; t = Math.round(t * fine) / fine; }   /* on whole points of the screen: no shimmer */
+    var l = q[2] - s[4] * z, t = q[3] - s[5] * z; if (q[5]) e.transformOrigin = s[4] * z + 'px ' + s[5] * z + 'px'; else { if (!this.goes) l = Math.round(l * fine) / fine; t = Math.round(t * fine) / fine; }   /* on whole points of the screen as she stands: no shimmer. As she goes, where she really is: a step counted in whole points hops */
     e.transform = 'translate3d(' + l.toFixed(3) + 'px,' + t.toFixed(3) + 'px,0)' + (q[5] ? ' rotate(' + q[5] + 'deg)' : '');
   };
   Figure.prototype.at = function (n, t, x, y, k, deg) { var s = S[n]; this.show(n, Math.floor(t / s[6] * s[0]) % s[0], x, y, k, deg); };
@@ -139,7 +141,7 @@
     for (;;) {
       var play = null, wait = hurry ? .9 : first ? 4 + Math.random() * 3 : 20 + Math.random() * 25;
       if (first && on && on.n) play = on; else if (first && on) wait = Math.max(.2, on.rest - on.gone);
-      if (!play) { playing = { rest: true, until: age + wait }; await rest(wait); play = { n: names[Math.random() * names.length | 0], seed: Math.random() * 4294967296 | 0 }; }
+      if (!play) { playing = { rest: true, until: age + wait }; await rest(wait); while (w.slime && w.slime.out()) await rest(1); play = { n: names[Math.random() * names.length | 0], seed: Math.random() * 4294967296 | 0 }; }
       else { mark = clock() - (play.t + play.gone); away = true; }
       first = false; tapped = false; seed = play.seed; playing = { n: play.n, seed: play.seed, from: age };
       try { await (ALL[play.n] || function () { return peeps(rand() * 4 | 0); })(); } catch (e) { clear(); }   /* a picture that could not be fetched: on to the next scene */
