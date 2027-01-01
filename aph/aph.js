@@ -141,7 +141,7 @@
     for (;;) {
       var play = null, wait = hurry ? .9 : first ? 4 + Math.random() * 3 : 20 + Math.random() * 25;
       if (first && on && on.n) play = on; else if (first && on) wait = Math.max(.2, on.rest - on.gone);
-      if (!play) { playing = { rest: true, until: age + wait }; await rest(wait); while (w.slime && w.slime.out()) await rest(1); play = { n: names[Math.random() * names.length | 0], seed: Math.random() * 4294967296 | 0 }; }
+      if (!play) { playing = { rest: true, until: age + wait }; await rest(wait); play = { n: names[Math.random() * names.length | 0], seed: Math.random() * 4294967296 | 0 }; }
       else { mark = clock() - (play.t + play.gone); away = true; }
       first = false; tapped = false; seed = play.seed; playing = { n: play.n, seed: play.seed, from: age };
       try { await (ALL[play.n] || function () { return peeps(rand() * 4 | 0); })(); } catch (e) { clear(); }   /* a picture that could not be fetched: on to the next scene */

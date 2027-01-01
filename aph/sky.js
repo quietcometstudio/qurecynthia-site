@@ -162,10 +162,10 @@
   }
   function season(t) { var f = { winter: snow, spring: petals, summer: fireflies, autumn: leaves }[SEASON]; if (f) { f(t); x.globalAlpha = 1; } }
 
-  /* PICTURES IN THE STARS (the owner, 12-30): some stars are a little brighter and stay where they are; a tap on the brightest of a picture joins it with its neighbours. A slime (never a face), a stag, a sword. Found ones stay for the visit (sessionStorage), all three
+  /* PICTURES IN THE STARS (the owner, 12-30): some stars are a little brighter and stay where they are; a tap on the brightest of a picture joins it with its neighbours. A lantern with its candle, a stag, a sword. Found ones stay for the visit (sessionStorage), all three
      found = all glow once. s: the stars, in a box of w x h; l: the lines; k: the star to tap; wide, slim: where it would like to be (parts of the sky; slim = a phone, there the second is in points from the top) */
   var REACH = 26, PICS = !QC.pictures ? [] : [
-    { n: "slime", w: 1, h: 0.86, k: 9, wide: [0.27, 0.8], slim: [0.18, 54], s: [[0.1, 0.84], [0, 0.66], [0.07, 0.38], [0.24, 0.12], [0.48, 0.01], [0.73, 0.1], [0.92, 0.37], [1, 0.66], [0.9, 0.84], [0.3, 0.37], [0.42, 0.24]], l: [[9, 10], [9, 2], [10, 4], [2, 1], [1, 0], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 0]], not: [[9, 2], [10, 4]] },
+    { n: "lantern", w: 0.66, h: 1, k: 0, wide: [0.27, 0.8], slim: [0.18, 53], s: [[0.33, 0.6], [0.33, 0.87], [0.17, 0.87], [0.49, 0.87], [0.11, 0.41], [0.55, 0.41], [0, 0.41], [0.66, 0.41], [0.33, 0.17], [0.25, 0.085], [0.41, 0.085], [0.33, 0], [0.1, 1], [0.56, 1]], l: [[0, 1], [1, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5, 7], [4, 5], [6, 8], [7, 8], [8, 9], [8, 10], [9, 11], [10, 11], [2, 12], [3, 13], [12, 13]] },
     { n: "stag", w: 0.9, h: 1, k: 0, wide: [0.945, 0.36], slim: [0.5, 53], s: [[0.45, 0.6], [0.34, 0.63], [0.56, 0.63], [0.45, 1], [0.15, 0.58], [0.75, 0.58], [0.31, 0.41], [0.59, 0.41], [0.14, 0.27], [0.76, 0.27], [0.09, 0.02], [0.81, 0.02], [0.33, 0.13], [0.57, 0.13], [0, 0.2], [0.9, 0.2]], l: [[0, 1], [0, 2], [1, 3], [2, 3], [1, 4], [2, 5], [0, 6], [0, 7], [6, 8], [7, 9], [8, 10], [9, 11], [6, 12], [7, 13], [8, 14], [9, 15]] },
     { n: "sword", w: 0.84, h: 0.84, k: 0, wide: [0.065, 0.34], slim: [0.82, 54], turn: 0.72, s: [[0, 0.24], [-0.2, 0.21], [0.2, 0.21], [-0.065, 0.2], [0.065, 0.2], [-0.065, -0.36], [0.065, -0.36], [0, -0.52], [0, 0.5]], l: [[0, 3], [0, 4], [3, 1], [4, 2], [3, 5], [4, 6], [5, 7], [6, 7], [0, 8]] }];
   var glow = -99;   // when all three were found
@@ -205,7 +205,7 @@
       if (!p.size) return; var u = p.since === null ? -1 : calm9 ? 9 : (t - p.since - 0.12) / 1.9, Z = p.size, fresh = p.since === null ? 0 : 1 - between((t - p.since - 2.1) / 1.6), dx = p.x + px * 5, dy = p.y + py * 3, i, q;
       x.lineCap = "round";
       for (i = 0; u > 0 && i < p.go.length; i++) {
-        q = p.go[i]; if (p.not && p.not.some(function (m) { return m[0] === q[0] && m[1] === q[1]; })) continue;   // (the light runs on here, and no line is left)
+        q = p.go[i];
         var k = between((u - q[2]) / (q[3] - q[2])); if (k <= 0) continue; var a = p.s[q[0]], b = p.s[q[1]], gap = Math.min(4.5, q[4] * Z * 0.2) / (q[4] * Z), e = Math.max(gap, k * (1 - gap));
         x.beginPath(); x.moveTo(dx + mix(a[0], b[0], gap) * Z, dy + mix(a[1], b[1], gap) * Z); x.lineTo(dx + mix(a[0], b[0], e) * Z, dy + mix(a[1], b[1], e) * Z);
         if (all > 0.01) { x.strokeStyle = "#ffd98a"; x.lineWidth = 8; x.globalAlpha = 0.1 * all; x.stroke(); x.lineWidth = 4; x.globalAlpha = 0.2 * all; x.stroke(); }
